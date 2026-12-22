@@ -959,7 +959,9 @@ class BrightnessPopup(Gtk.Window):
         self.set_resizable(False)
         self.set_skip_taskbar_hint(True)
         self.set_skip_pager_hint(True)
-        self.set_type_hint(Gdk.WindowTypeHint.DOCK)
+        # DOCK makes i3/X11 treat the popup as a dock and stretch it across
+        # the whole top edge (covering the tray icon). UTILITY keeps it floating.
+        self.set_type_hint(Gdk.WindowTypeHint.UTILITY)
         self.set_keep_above(True)
         self.set_border_width(8)
         self.set_accept_focus(True)
